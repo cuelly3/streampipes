@@ -23,7 +23,8 @@ import org.apache.streampipes.export.OverviewExportManager;
 import org.apache.streampipes.manager.api.extensions.ExtensionServiceRequestManager;
 import org.apache.streampipes.manager.pipeline.PipelineManager;
 import org.apache.streampipes.model.export.ExportConfiguration;
-import org.apache.streampipes.model.export.OverviewExport;
+import org.apache.streampipes.model.export.OverviewConfigKeyGroup;
+import org.apache.streampipes.model.export.OverviewExportRequest;
 import org.apache.streampipes.resource.management.SpResourceManager;
 import org.apache.streampipes.rest.core.base.impl.AbstractAuthGuardedRestResource;
 import org.apache.streampipes.rest.security.AuthConstants;
@@ -57,9 +58,20 @@ public class DataExportResource extends AbstractAuthGuardedRestResource {
 
   }
 
-  @GetMapping(path = "/overview", produces = MediaType.APPLICATION_JSON_VALUE)
-  public ResponseEntity<OverviewExport> getOverview() {
-    return ok(OverviewExportManager.getOverviewExport(resourceManager));
+  @PostMapping(
+      path = "/overview",
+      consumes = MediaType.APPLICATION_JSON_VALUE,
+      produces = MediaType.APPLICATION_JSON_VALUE)
+  public ResponseEntity<?> getOverview(@RequestBody OverviewExportRequest request) {
+    if (request.getResources() == null || request.getResources().isEmpty()) {
+      return badRequest();
+    }
+    return ok(OverviewExportManager.getOverviewExport(resourceManager, request));
+  }
+
+  @GetMapping(path = "/overview/config-keys", produces = MediaType.APPLICATION_JSON_VALUE)
+  public ResponseEntity<List<OverviewConfigKeyGroup>> getConfigKeyCatalog() {
+    return ok(OverviewExportManager.getConfigKeyCatalog(resourceManager));
   }
 
   @PostMapping(

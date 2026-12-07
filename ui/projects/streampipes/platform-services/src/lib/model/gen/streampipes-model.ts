@@ -17,7 +17,9 @@
  * under the License.
  */
 // @ts-nocheck
-// Generated using typescript-generator version 3.2.1263 on 2026-10-13 16:58:25.
+/* tslint:disable */
+/* eslint-disable */
+// Generated using typescript-generator version 3.2.1263 on 2026-12-07 12:54:24.
 
 export class NamedStreamPipesEntity implements Storable {
     '@class':
@@ -147,6 +149,51 @@ export class AdapterDescription extends VersionedNamedStreamPipesEntity {
         instance.transformationConfig = TransformationConfig.fromData(
             data.transformationConfig,
         );
+        return instance;
+    }
+}
+
+export class OverviewEntry {
+    createdAt: number;
+    id: string;
+    name: string;
+    owner: string;
+
+    static fromData(
+        data: OverviewEntry,
+        target?: OverviewEntry,
+    ): OverviewEntry {
+        if (!data) {
+            return data;
+        }
+        const instance = target || new OverviewEntry();
+        instance.createdAt = data.createdAt;
+        instance.id = data.id;
+        instance.name = data.name;
+        instance.owner = data.owner;
+        return instance;
+    }
+}
+
+export class AdapterOverviewEntry extends OverviewEntry {
+    adapterType: string;
+    configuration: { [index: string]: any };
+    running: boolean;
+
+    static fromData(
+        data: AdapterOverviewEntry,
+        target?: AdapterOverviewEntry,
+    ): AdapterOverviewEntry {
+        if (!data) {
+            return data;
+        }
+        const instance = target || new AdapterOverviewEntry();
+        super.fromData(data, instance);
+        instance.adapterType = data.adapterType;
+        instance.configuration = __getCopyObjectFn(__identity<any>())(
+            data.configuration,
+        );
+        instance.running = data.running;
         return instance;
     }
 }
@@ -796,6 +843,23 @@ export class ChangeDatatypeTransformationRuleDescription extends ValueTransforma
     }
 }
 
+export class ChartOverviewEntry extends OverviewEntry {
+    widgetType: string;
+
+    static fromData(
+        data: ChartOverviewEntry,
+        target?: ChartOverviewEntry,
+    ): ChartOverviewEntry {
+        if (!data) {
+            return data;
+        }
+        const instance = target || new ChartOverviewEntry();
+        super.fromData(data, instance);
+        instance.widgetType = data.widgetType;
+        return instance;
+    }
+}
+
 export class ChartSchemaUpdateInfo {
     affectedFields: string[];
     canAutoMigrate: boolean;
@@ -1348,6 +1412,23 @@ export class DashboardModel implements Storable, SpResource {
         instance.widgets = __getCopyArrayFn(DashboardItem.fromData)(
             data.widgets,
         );
+        return instance;
+    }
+}
+
+export class DashboardOverviewEntry extends OverviewEntry {
+    widgetCount: number;
+
+    static fromData(
+        data: DashboardOverviewEntry,
+        target?: DashboardOverviewEntry,
+    ): DashboardOverviewEntry {
+        if (!data) {
+            return data;
+        }
+        const instance = target || new DashboardOverviewEntry();
+        super.fromData(data, instance);
+        instance.widgetCount = data.widgetCount;
         return instance;
     }
 }
@@ -2799,6 +2880,110 @@ export class OutputConfiguration {
     }
 }
 
+export class OverviewConfigKey {
+    internalName: string;
+    label: string;
+    secret: boolean;
+    type: StaticPropertyType;
+    usedCount: number;
+
+    static fromData(
+        data: OverviewConfigKey,
+        target?: OverviewConfigKey,
+    ): OverviewConfigKey {
+        if (!data) {
+            return data;
+        }
+        const instance = target || new OverviewConfigKey();
+        instance.internalName = data.internalName;
+        instance.label = data.label;
+        instance.secret = data.secret;
+        instance.type = data.type;
+        instance.usedCount = data.usedCount;
+        return instance;
+    }
+}
+
+export class OverviewConfigKeyGroup {
+    adapterCount: number;
+    appId: string;
+    keys: OverviewConfigKey[];
+    name: string;
+
+    static fromData(
+        data: OverviewConfigKeyGroup,
+        target?: OverviewConfigKeyGroup,
+    ): OverviewConfigKeyGroup {
+        if (!data) {
+            return data;
+        }
+        const instance = target || new OverviewConfigKeyGroup();
+        instance.adapterCount = data.adapterCount;
+        instance.appId = data.appId;
+        instance.keys = __getCopyArrayFn(OverviewConfigKey.fromData)(data.keys);
+        instance.name = data.name;
+        return instance;
+    }
+}
+
+export class OverviewExport {
+    adapters: AdapterOverviewEntry[];
+    charts: ChartOverviewEntry[];
+    configurationMode: OverviewConfigMode;
+    dashboards: DashboardOverviewEntry[];
+    generatedAt: number;
+    pipelines: PipelineOverviewEntry[];
+
+    static fromData(
+        data: OverviewExport,
+        target?: OverviewExport,
+    ): OverviewExport {
+        if (!data) {
+            return data;
+        }
+        const instance = target || new OverviewExport();
+        instance.adapters = __getCopyArrayFn(AdapterOverviewEntry.fromData)(
+            data.adapters,
+        );
+        instance.charts = __getCopyArrayFn(ChartOverviewEntry.fromData)(
+            data.charts,
+        );
+        instance.configurationMode = data.configurationMode;
+        instance.dashboards = __getCopyArrayFn(DashboardOverviewEntry.fromData)(
+            data.dashboards,
+        );
+        instance.generatedAt = data.generatedAt;
+        instance.pipelines = __getCopyArrayFn(PipelineOverviewEntry.fromData)(
+            data.pipelines,
+        );
+        return instance;
+    }
+}
+
+export class OverviewExportRequest {
+    configurationMode: OverviewConfigMode;
+    includedConfigs: { [index: string]: string[] };
+    resources: OverviewResourceType[];
+
+    static fromData(
+        data: OverviewExportRequest,
+        target?: OverviewExportRequest,
+    ): OverviewExportRequest {
+        if (!data) {
+            return data;
+        }
+        const instance = target || new OverviewExportRequest();
+        instance.configurationMode = data.configurationMode;
+        instance.includedConfigs = __getCopyObjectFn(
+            __getCopyArrayFn(__identity<string>()),
+        )(data.includedConfigs);
+        instance.resources = __getCopyArrayFn(
+            __identity<OverviewResourceType>(),
+        )(data.resources);
+        return instance;
+    }
+}
+
 export class Pipeline implements Storable {
     _id: string;
     _rev: string;
@@ -3193,6 +3378,23 @@ export class PipelineOperationStatus {
         instance.pipelineName = data.pipelineName;
         instance.success = data.success;
         instance.title = data.title;
+        return instance;
+    }
+}
+
+export class PipelineOverviewEntry extends OverviewEntry {
+    running: boolean;
+
+    static fromData(
+        data: PipelineOverviewEntry,
+        target?: PipelineOverviewEntry,
+    ): PipelineOverviewEntry {
+        if (!data) {
+            return data;
+        }
+        const instance = target || new PipelineOverviewEntry();
+        super.fromData(data, instance);
+        instance.running = data.running;
         return instance;
     }
 }
@@ -4644,6 +4846,11 @@ export type OutputStrategyUnion =
     | TransformOutputStrategy
     | UserDefinedOutputStrategy;
 
+export type OverviewConfigMode = 'NONE' | 'SELECTED' | 'ALL';
+
+export type OverviewResourceType =
+    'ADAPTERS' | 'PIPELINES' | 'DASHBOARDS' | 'CHARTS';
+
 export type PipelineHealthStatus =
     'OK' | 'REQUIRES_ATTENTION' | 'HANDLE_MEASUREMENT_UPDATE' | 'FAILURE';
 
@@ -4755,134 +4962,6 @@ export type ValueTransformationRuleDescriptionUnion =
     | UnitTransformRuleDescription
     | CorrectionValueTransformationRuleDescription
     | RegexTransformationRuleDescription;
-
-export class OverviewEntry {
-    createdAt: number;
-    id: string;
-    name: string;
-    owner: string;
-
-    static fromData(
-        data: OverviewEntry,
-        target?: OverviewEntry,
-    ): OverviewEntry {
-        if (!data) {
-            return data;
-        }
-        const instance = target || new OverviewEntry();
-        instance.createdAt = data.createdAt;
-        instance.id = data.id;
-        instance.name = data.name;
-        instance.owner = data.owner;
-        return instance;
-    }
-}
-
-export class AdapterOverviewEntry extends OverviewEntry {
-    adapterType: string;
-    running: boolean;
-    securityMode: string;
-    securityPolicy: string;
-
-    static fromData(
-        data: AdapterOverviewEntry,
-        target?: AdapterOverviewEntry,
-    ): AdapterOverviewEntry {
-        if (!data) {
-            return data;
-        }
-        const instance = target || new AdapterOverviewEntry();
-        super.fromData(data, instance);
-        instance.adapterType = data.adapterType;
-        instance.running = data.running;
-        instance.securityMode = data.securityMode;
-        instance.securityPolicy = data.securityPolicy;
-        return instance;
-    }
-}
-
-export class ChartOverviewEntry extends OverviewEntry {
-    widgetType: string;
-
-    static fromData(
-        data: ChartOverviewEntry,
-        target?: ChartOverviewEntry,
-    ): ChartOverviewEntry {
-        if (!data) {
-            return data;
-        }
-        const instance = target || new ChartOverviewEntry();
-        super.fromData(data, instance);
-        instance.widgetType = data.widgetType;
-        return instance;
-    }
-}
-
-export class DashboardOverviewEntry extends OverviewEntry {
-    widgetCount: number;
-
-    static fromData(
-        data: DashboardOverviewEntry,
-        target?: DashboardOverviewEntry,
-    ): DashboardOverviewEntry {
-        if (!data) {
-            return data;
-        }
-        const instance = target || new DashboardOverviewEntry();
-        super.fromData(data, instance);
-        instance.widgetCount = data.widgetCount;
-        return instance;
-    }
-}
-
-export class PipelineOverviewEntry extends OverviewEntry {
-    running: boolean;
-
-    static fromData(
-        data: PipelineOverviewEntry,
-        target?: PipelineOverviewEntry,
-    ): PipelineOverviewEntry {
-        if (!data) {
-            return data;
-        }
-        const instance = target || new PipelineOverviewEntry();
-        super.fromData(data, instance);
-        instance.running = data.running;
-        return instance;
-    }
-}
-
-export class OverviewExport {
-    adapters: AdapterOverviewEntry[];
-    charts: ChartOverviewEntry[];
-    dashboards: DashboardOverviewEntry[];
-    generatedAt: number;
-    pipelines: PipelineOverviewEntry[];
-
-    static fromData(
-        data: OverviewExport,
-        target?: OverviewExport,
-    ): OverviewExport {
-        if (!data) {
-            return data;
-        }
-        const instance = target || new OverviewExport();
-        instance.adapters = __getCopyArrayFn(AdapterOverviewEntry.fromData)(
-            data.adapters,
-        );
-        instance.charts = __getCopyArrayFn(ChartOverviewEntry.fromData)(
-            data.charts,
-        );
-        instance.dashboards = __getCopyArrayFn(DashboardOverviewEntry.fromData)(
-            data.dashboards,
-        );
-        instance.generatedAt = data.generatedAt;
-        instance.pipelines = __getCopyArrayFn(PipelineOverviewEntry.fromData)(
-            data.pipelines,
-        );
-        return instance;
-    }
-}
 
 function __getCopyArrayFn<T>(itemCopyFn: (item: T) => T): (array: T[]) => T[] {
     return (array: T[]) => __copyArray(array, itemCopyFn);

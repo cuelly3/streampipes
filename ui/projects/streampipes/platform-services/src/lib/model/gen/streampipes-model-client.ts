@@ -17,7 +17,9 @@
  * under the License.
  */
 // @ts-nocheck
-// Generated using typescript-generator version 3.2.1263 on 2026-09-18 15:38:46.
+/* tslint:disable */
+/* eslint-disable */
+// Generated using typescript-generator version 3.2.1263 on 2026-12-07 12:54:32.
 
 import { Storable } from './streampipes-model';
 

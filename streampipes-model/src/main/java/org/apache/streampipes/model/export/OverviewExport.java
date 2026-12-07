@@ -20,23 +20,19 @@ package org.apache.streampipes.model.export;
 
 import org.apache.streampipes.model.shared.annotation.TsModel;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @TsModel
 public class OverviewExport {
 
   private long generatedAt;
+  private OverviewConfigMode configurationMode;
   private List<AdapterOverviewEntry> adapters;
   private List<PipelineOverviewEntry> pipelines;
   private List<DashboardOverviewEntry> dashboards;
   private List<ChartOverviewEntry> charts;
 
   public OverviewExport() {
-    this.adapters = new ArrayList<>();
-    this.pipelines = new ArrayList<>();
-    this.dashboards = new ArrayList<>();
-    this.charts = new ArrayList<>();
   }
 
   public long getGeneratedAt() {
@@ -45,6 +41,14 @@ public class OverviewExport {
 
   public void setGeneratedAt(long generatedAt) {
     this.generatedAt = generatedAt;
+  }
+
+  public OverviewConfigMode getConfigurationMode() {
+    return configurationMode;
+  }
+
+  public void setConfigurationMode(OverviewConfigMode configurationMode) {
+    this.configurationMode = configurationMode;
   }
 
   public List<AdapterOverviewEntry> getAdapters() {

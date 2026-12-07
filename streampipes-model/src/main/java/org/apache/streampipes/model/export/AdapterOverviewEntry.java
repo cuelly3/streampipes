@@ -18,12 +18,13 @@
 
 package org.apache.streampipes.model.export;
 
+import java.util.Map;
+
 public class AdapterOverviewEntry extends OverviewEntry {
 
   private String adapterType;
   private boolean running;
-  private String securityMode;
-  private String securityPolicy;
+  private Map<String, Object> configuration;
 
   public AdapterOverviewEntry() {
     super();
@@ -45,19 +46,12 @@ public class AdapterOverviewEntry extends OverviewEntry {
     this.running = running;
   }
 
-  public String getSecurityMode() {
-    return securityMode;
+  public Map<String, Object> getConfiguration() {
+    return configuration;
   }
 
-  public void setSecurityMode(String securityMode) {
-    this.securityMode = securityMode;
+  public void setConfiguration(Map<String, Object> configuration) {
+    this.configuration = configuration;
   }
 
-  public String getSecurityPolicy() {
-    return securityPolicy;
-  }
-
-  public void setSecurityPolicy(String securityPolicy) {
-    this.securityPolicy = securityPolicy;
-  }
 }

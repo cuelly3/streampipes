@@ -21,6 +21,8 @@ import {
     AssetExportConfiguration,
     ExportConfiguration,
     OverviewExport,
+    OverviewExportRequest,
+    OverviewResourceType,
     PlatformServicesCommons,
 } from '@streampipes/platform-services';
 import {
@@ -49,9 +51,19 @@ export class DataExportService {
         });
     }
 
-    getOverviewExport(): Observable<OverviewExport> {
+    getOverviewExport(
+        resources: OverviewResourceType[] = [
+            'ADAPTERS',
+            'PIPELINES',
+            'DASHBOARDS',
+            'CHARTS',
+        ],
+    ): Observable<OverviewExport> {
+        const request: OverviewExportRequest = new OverviewExportRequest();
+        request.resources = resources;
+        request.configurationMode = 'ALL';
         return this.http
-            .get(this.exportBasePath + '/overview')
+            .post(this.exportBasePath + '/overview', request)
             .pipe(map(res => res as OverviewExport));
     }
 
